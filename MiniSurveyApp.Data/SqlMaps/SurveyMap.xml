@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<sqlMap namespace="Surveys"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<statements>
+		<select id="Survey_SelectById" resultClass="Survey">
+			<![CDATA[
+        SELECT s.SurveyId, s.Title, s.CreatorUserId
+        FROM Surveys s
+        WHERE s.SurveyId = #value#
+      ]]>
+		</select>
+		<select id="Survey_SelectByUser" resultClass="Survey">
+			<![CDATA[
+        SELECT s.SurveyId, s.Title, s.CreatorUserId
+        FROM Surveys s
+        WHERE s.CreatorUserId = #UserId#
+      ]]>
+		</select>
+		<select id="Survey_SelectAll" resultClass="Survey">
+			<![CDATA[
+        SELECT s.SurveyId, s.Title, s.CreatorUserId
+        FROM Surveys s
+      ]]>
+		</select>
+		<insert id="Survey_Insert" parameterClass="Survey">
+			<![CDATA[
+        INSERT INTO Surveys (Title, CreatorUserId)
+        VALUES (#Title#, #CreatorUserId#);
+        SELECT LAST_INSERT_ID()
+      ]]>
+		</insert>
+		<insert id="Option_Insert" parameterClass="SurveyOption">
+			<![CDATA[
+        INSERT INTO Options (SurveyId, OptionText)
+        VALUES (#SurveyId#, #OptionText#)
+      ]]>
+		</insert>
+		<select id="Option_SelectBySurvey" resultClass="SurveyOption">
+			<![CDATA[
+        SELECT o.OptionId, o.SurveyId, o.OptionText
+        FROM Options o
+        WHERE o.SurveyId = #SurveyId#
+      ]]>
+		</select>
+		<select id="Result_SelectBySurvey" resultClass="SurveyOption">
+			<![CDATA[
+        SELECT o.OptionId, o.SurveyId, o.OptionText,
+               (SELECT COUNT(*) FROM Votes v WHERE v.OptionId = o.OptionId) as VoteCount
+        FROM Options o
+        WHERE o.SurveyId = #SurveyId#
+      ]]>
+		</select>
+	</statements>
+</sqlMap>

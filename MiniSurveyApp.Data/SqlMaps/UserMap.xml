@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<sqlMap namespace="Users"
+        xmlns="http://ibatis.apache.org/mapping"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<statements>
+		<select id="User_SelectByCredentials" resultClass="User">
+			<![CDATA[
+        SELECT u.UserId, u.Username, u.PasswordHash
+        FROM Users u
+        WHERE u.Username = #Username# AND u.PasswordHash = #PasswordHash#
+      ]]>
+		</select>
+		<insert id="User_Insert" parameterClass="User">
+			<![CDATA[
+        INSERT INTO Users (Username, PasswordHash) VALUES (#Username#, #PasswordHash#)
+      ]]>
+		</insert>
+		<select id="Vote_Exists" resultClass="int">
+			<![CDATA[
+        SELECT COUNT(*) FROM Votes v
+        WHERE v.UserId = #UserId# AND v.SurveyId = #SurveyId#
+      ]]>
+		</select>
+		<insert id="Vote_Insert" parameterClass="Vote">
+			<![CDATA[
+        INSERT INTO Votes (SurveyId, UserId, OptionId) VALUES (#SurveyId#, #UserId#, #OptionId#)
+      ]]>
+		</insert>
+	</statements>
+</sqlMap>
